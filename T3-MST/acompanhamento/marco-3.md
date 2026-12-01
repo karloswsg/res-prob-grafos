@@ -1,15 +1,21 @@
-# Marco 3: Escolha do algoritmo
+# Marco 3 - Escolha do Algoritmo: Island Hopping
 
-**Disciplina:** Resolução de Problemas com Grafos
-**Orientador:** Prof. Me. Ricardo Carubbi
-**Trabalho Prático 3, classe Árvore Geradora Mínima**
-**Problema B:** Kattis Island Hopping (<https://open.kattis.com/problems/islandhopping>)
+## Histórico de Alterações
 
-**Integrantes:** Maria Eduarda Coutinho Angelim (2324319), Karlos Eduardo (2320262)
+| Versão | Data       | Descrição da Alteração |
+| :------ | :--------- | :--------------------- |
+| 1.0     | 26/11/2026 | Criação do documento: escolha do Prim lazy, condições de aplicabilidade, invariante, execução manual e complexidade |
+| 1.1     | 01/12/2026 | Padronização do formato conforme os documentos o padrão; sem alteração de conteúdo |
 
 ---
 
-## 3.1 Algoritmo escolhido e justificativa
+## Classe Árvore Geradora Mínima: Problema B (Island Hopping | Kattis)
+
+**Link oficial:** <https://open.kattis.com/problems/islandhopping>
+
+---
+
+## 1. Algoritmo Escolhido e Justificativa
 
 O algoritmo escolhido é o **Prim na versão lazy**, adaptado da implementação de
 referência `LazyPrimMST` do algs4.
@@ -31,7 +37,7 @@ os dois grupos, e a ilha alcançada passa para o grupo da árvore. Começa com u
 ### Estruturas
 
 | Estrutura | Papel |
-| --- | --- |
+| :--- | :--- |
 | `marked[]` | vetor booleano; `marked[v]` é verdadeiro quando a ilha `v` já está na árvore. É o que impede a formação de ciclo |
 | `pq` | fila de prioridade mínima com as pontes candidatas; a operação relevante é remover a de menor peso |
 | `mst` e `weight` | pontes aceitas e a soma dos pesos, que é a saída do problema |
@@ -66,7 +72,7 @@ quando chegam ao topo.
 ### Por que Prim e não Kruskal
 
 | Critério | Kruskal | Prim lazy |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | Ponto de partida | lista de todas as arestas, ordenada | uma ilha e a linha dela na matriz |
 | Detecção de ciclo | estrutura union-find | consulta direta a `marked[]` |
 | Relação com a matriz de consulta | precisa converter a matriz em lista de arestas antes de começar | consome a matriz diretamente, uma linha por visita |
@@ -81,7 +87,7 @@ na matriz à medida que precisa, sem a etapa de materializar e ordenar as
 ### Por que lazy e não eager
 
 | Critério | Prim eager | Prim lazy |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | O que a fila guarda | no máximo uma ponte por ilha de fora (a melhor conhecida) | todas as pontes candidatas, inclusive as obsoletas |
 | Tamanho máximo da fila | `V` | `E` |
 | Fila necessária | fila indexada com operação de diminuir chave | fila de prioridade mínima simples |
@@ -96,10 +102,10 @@ usar uma fila mais simples, mais fácil de adaptar e de rastrear manualmente.
 
 ---
 
-## 3.2 Condições de aplicabilidade
+## 2. Condições de Aplicabilidade
 
 | Condição do algoritmo | Situação no problema |
-| --- | --- |
+| :--- | :--- |
 | Grafo não dirigido | atende: a ponte serve nos dois sentidos |
 | Grafo ponderado | atende: o peso é a distância euclidiana |
 | Grafo conexo | atende: o grafo é completo, logo sempre conexo |
@@ -118,7 +124,7 @@ Observações:
 
 ---
 
-## 3.3 Invariante, propriedade e operação central
+## 3. Invariante, Propriedade e Operação Central
 
 ### Propriedade do corte
 
@@ -156,7 +162,7 @@ Remover o mínimo da fila e testar os dois extremos em `marked[]`:
 
 ---
 
-## 3.4 Execução manual
+## 4. Execução Manual
 
 ### Instância
 
@@ -175,7 +181,7 @@ Ilhas: `A = (0,4)`, `B = (6,6)`, `C = (1,0)`, `D = (0,6)`, `E = (5,8)`
 ### Matriz de consulta
 
 |  | A | B | C | D | E |
-| --- | --- | --- | --- | --- | --- |
+| :--- | :--- | :--- | :--- | :--- | :--- |
 | **A** | 0 | 6.325 | 4.123 | 2.000 | 6.403 |
 | **B** | 6.325 | 0 | 7.810 | 6.000 | 2.236 |
 | **C** | 4.123 | 7.810 | 0 | 6.083 | 8.944 |
@@ -188,7 +194,7 @@ A fila é mostrada em ordem crescente para facilitar a leitura. O heap garante
 apenas que o mínimo está no topo.
 
 | Passo | Operação | Fila após a operação | MST | Peso |
-| --- | --- | --- | --- | --- |
+| :--- | :--- | :--- | :--- | :--- |
 | 0 | `visit(A)`: marca A; insere AD, AC, AB, AE | AD 2.000, AC 4.123, AB 6.325, AE 6.403 | vazia | 0 |
 | 1 | remove AD; A marcado e D não: aceita. `visit(D)`: marca D; insere DE, DB, DC; DA não é inserida, pois A já está marcado | AC 4.123, DE 5.385, DB 6.000, DC 6.083, AB 6.325, AE 6.403 | AD | 2.000 |
 | 2 | remove AC; A marcado e C não: aceita. `visit(C)`: marca C; insere CB, CE | DE 5.385, DB 6.000, DC 6.083, AB 6.325, AE 6.403, CB 7.810, CE 8.944 | AD, AC | 6.123 |
@@ -215,7 +221,7 @@ Resultado: 4 pontes, que é `m - 1`, e peso total **13.744**.
 
 ---
 
-## 3.5 Complexidade
+## 5. Complexidade
 
 Notação: `V` vértices, `E` arestas, `m` ilhas; no grafo completo `V = m` e
 `E = m(m-1)/2`.
@@ -242,7 +248,7 @@ Total: `O(E log E)`.
 ### No problema
 
 | Medida | Geral | Em função de `m` | Pior caso, `m = 750` |
-| --- | --- | --- | --- |
+| :--- | :--- | :--- | :--- |
 | Arestas | `E` | `m(m-1)/2` | 280.875 |
 | Tempo | `O(E log E)` | `O(m^2 log m)` | heap com cerca de 18 níveis de altura (`log2 E`) |
 | Espaço da fila | `O(E)` | `O(m^2)` | até 280.875 pontes |
@@ -254,7 +260,7 @@ independente, então o custo total é a soma dos custos por caso.
 
 ---
 
-## 3.6 Pontos de atenção para o Marco 4
+## 6. Pontos de Atenção para o Marco 4
 
 Registrados aqui para orientar a adaptação da implementação de referência:
 
