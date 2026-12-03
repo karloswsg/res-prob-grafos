@@ -16,7 +16,7 @@ O código-fonte deste repositório é implementado em Python.
 ## Estrutura
 
 ```
-.
+
 └── T{1,2,3}/
     ├── acompanhamento/   # Registros de progresso e andamento do trabalho
     ├── apresentacao/     # Materiais de apresentação
